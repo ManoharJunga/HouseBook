@@ -1,0 +1,80 @@
+# Dependencies
+node_modules/
+
+# Environment Variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage
+coverage/
+.nyc_output/
+
+# Build folders
+dist/
+build/
+
+# Temporary files
+tmp/
+temp/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+
+# Mac files
+.AppleDouble
+.LSOverride
+
+# Windows files
+ehthumbs.db
+Desktop.ini
+
+# MongoDB local data
+data/db/
+
+# Uploads (if storing files locally)
+uploads/
+
+# Cache
+.cache/
+.parcel-cache/
+
+# ESLint Cache
+.eslintcache
+
+# Optional lock files (choose based on your package manager)
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml
+
+# Test reports
+test-results/
+playwright-report/
+
+# Docker
+.docker/
+
+# Misc
+*.tgz
+*.bak
