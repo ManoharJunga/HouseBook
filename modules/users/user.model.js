@@ -23,17 +23,11 @@ const userSchema = new mongoose.Schema(
       ref: "Role",
       required: true
     },
-
     city: String,
-
     district: String,
-
     state: String,
-
     pincode: String,
-
     latitude: Number,
-
     longitude: Number
   },
   {

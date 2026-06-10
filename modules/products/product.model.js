@@ -1,83 +1,96 @@
 import mongoose from "mongoose";
 
 const productSchema = new mongoose.Schema(
-  {
-    name: {
-      type: String,
-      required: true,
-      trim: true
+{
+    supplierId:{
+        type:mongoose.Schema.Types.ObjectId,
+        ref:"Supplier",
+        required:true
     },
 
-    slug: {
-      type: String,
-      required: true,
-      unique: true
+    name:{
+        type:String,
+        required:true,
+        trim:true
     },
 
-    brandId: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "Brand",
-      required: true
+    slug:{
+        type:String,
+        required:true,
+        unique:true
     },
 
-    categoryId: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "Category",
-      required: true
+    categoryId:{
+        type:mongoose.Schema.Types.ObjectId,
+        ref:"Category",
+        required:true
     },
 
-    subCategoryId: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "SubCategory",
-      required: true
+    subCategoryId:{
+        type:mongoose.Schema.Types.ObjectId,
+        ref:"SubCategory"
     },
 
-    stageIds: [
-      {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "Stage"
-      }
+    stageIds:[
+        {
+            type:mongoose.Schema.Types.ObjectId,
+            ref:"Stage"
+        }
     ],
 
-    description: {
-      type: String
+    description:String,
+
+    images:[String],
+
+    videos:[String],
+
+    averageRating:{
+        type:Number,
+        default:0
     },
 
-    images: [
-      {
-        type: String
-      }
-    ],
-
-    videos: [
-      {
-        type: String
-      }
-    ],
-
-    calculatorConfig: {
-      type: mongoose.Schema.Types.Mixed,
-      default: {}
+    totalReviews:{
+        type:Number,
+        default:0
     },
 
-    relatedProducts: [
-      {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "Product"
-      }
-    ],
+    viewCount:{
+        type:Number,
+        default:0
+    },
 
-    averageRating: {
-      type: Number,
-      default: 0
-    }
-  },
-  {
-    timestamps: true
-  }
-);
+    keywords:[String],
+
+    isActive:{
+        type:Boolean,
+        default:true
+    },
+
+    verificationStatus:{
+        type:String,
+        enum:[
+            "pending",
+            "approved",
+            "rejected"
+        ],
+        default:"pending"
+    },
+
+    verifiedBy:{
+        type:mongoose.Schema.Types.ObjectId,
+        ref:"User"
+    },
+
+    verifiedAt:Date,
+
+    rejectionReason:String
+
+},
+{
+    timestamps:true
+});
 
 export default mongoose.model(
-  "Product",
-  productSchema
+    "Product",
+    productSchema
 );
